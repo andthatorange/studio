@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import { projects } from "@/lib/content";
+import BorderDrawButton from "@/components/BorderDrawButton";
 
 export const metadata = {
   title: "All projects | WebsitesbyKhaula Studio",
@@ -59,7 +60,7 @@ export default function AllProjects() {
           <p className="archive-eyebrow">Room for one more story</p>
           <h2>What does your<br /><span>little world look like?</span></h2>
           <p>Let's make a website that feels like you.</p>
-          <Link href="/enquire" className="archive-enquire">Tell me about your project <span aria-hidden="true">↗</span></Link>
+          <BorderDrawButton href="/enquire" className="mt-8">Start your project</BorderDrawButton>
         </div>
       </section>
     </div>

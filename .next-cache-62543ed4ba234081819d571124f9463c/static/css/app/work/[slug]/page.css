@@ -1,0 +1,83 @@
+/*!********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[7].use[3]!./components/BorderDrawLink.module.css ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************/
+@property --button-border-sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:where(.BorderDrawLink_effect__vJQcY) { position: relative; }
+
+.BorderDrawLink_effect__vJQcY,
+.BorderDrawLink_primary__1ymN4 {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.BorderDrawLink_link__3RCM9 {
+  display: inline-grid;
+  min-height: 44px;
+  place-items: center;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--pink);
+  border-radius: 9px;
+  background: transparent;
+  font-size: .875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.BorderDrawLink_link__3RCM9:disabled { opacity: .6; cursor: default; }
+
+@media (min-width: 768px) {
+  .BorderDrawLink_link__3RCM9 {
+    min-height: 54px;
+    padding: .75rem 1.75rem;
+    font-size: 1rem;
+  }
+}
+
+.BorderDrawLink_link__3RCM9.BorderDrawLink_primary__1ymN4 {
+  border-color: var(--pink);
+  border-radius: 999px;
+  background-color: var(--primary-button-bg, var(--alternate-section-bg));
+  background-image: linear-gradient(var(--pink), var(--pink));
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  color: var(--primary-button-color, #111111);
+  transition: background-size .35s ease, color .35s ease;
+}
+
+.BorderDrawLink_link__3RCM9.BorderDrawLink_primary__1ymN4:is(:hover, :focus-visible, :active):not(:disabled) {
+  background-size: 100% 100%;
+  color: #53272b;
+}
+
+.BorderDrawLink_link__3RCM9.BorderDrawLink_primary__1ymN4:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.BorderDrawLink_effect__vJQcY::after {
+  --button-border-sweep: 0deg;
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--pink);
+  border-radius: inherit;
+  -webkit-mask-image: conic-gradient(#000 0deg var(--button-border-sweep), transparent var(--button-border-sweep) 360deg);
+          mask-image: conic-gradient(#000 0deg var(--button-border-sweep), transparent var(--button-border-sweep) 360deg);
+  transition: --button-border-sweep .55s linear;
+  content: "";
+  pointer-events: none;
+}
+
+.BorderDrawLink_effect__vJQcY:is(:hover, :active, :focus-visible):not(:disabled)::after {
+  --button-border-sweep: 360deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .BorderDrawLink_effect__vJQcY::after,
+  .BorderDrawLink_link__3RCM9.BorderDrawLink_primary__1ymN4 { transition: none; }
+}
+

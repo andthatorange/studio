@@ -1,0 +1,250 @@
+﻿.section {
+  --project-distance: 145svh;
+  border-top: 1px solid var(--line);
+}
+
+.track {
+  height: calc(100svh + var(--project-steps) * var(--project-distance));
+}
+
+.stage {
+  --frame-x: 5vw;
+  --frame-y: 5svh;
+  --frame-radius: 0.9rem;
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--frame-y) var(--frame-x) round var(--frame-radius));
+  perspective: 1200px;
+  perspective-origin: 0 0;
+}
+
+.heading {
+  position: absolute;
+  z-index: 1;
+  inset: 0.9rem 0 auto;
+  text-align: center;
+  font-size: clamp(1.4rem, 3.5svh, 2.2rem);
+  opacity: var(--heading-opacity, 1);
+  pointer-events: none;
+}
+
+.camera {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, min(26svh, 15rem));
+  align-content: center;
+  gap: clamp(0.5rem, 1.4vw, 1.25rem);
+  padding: 3rem max(calc(var(--frame-x) + 6px), calc((100% - 74rem) / 2)) 1rem;
+  transform-origin: 0 0;
+}
+
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--surface);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--muted);
+  outline-offset: 2px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  display: none;
+}
+
+.overlays,
+.overlay,
+.gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.overlays {
+  inset: var(--frame-y) var(--frame-x);
+  z-index: 2;
+}
+
+.gradient {
+  --shade: color-mix(in srgb, var(--ink) 94%, transparent);
+  background: linear-gradient(90deg, var(--shade), color-mix(in srgb, var(--ink) 65%, transparent) 38%, transparent 86%);
+  opacity: var(--gradient-opacity, 0);
+}
+
+.details {
+  position: absolute;
+  inset: auto auto 15% clamp(1.25rem, 8vw, 8rem);
+  max-width: min(30rem, 55vw);
+  color: var(--cream-button-bg);
+}
+
+.title {
+  font-size: clamp(2.15rem, 6vw, 5rem);
+  line-height: 1.05;
+  opacity: var(--title-opacity, 0);
+  transform: translateY(var(--title-offset, 16px));
+}
+
+.description {
+  margin-top: 0.65rem;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  opacity: var(--description-opacity, 0);
+  transform: translateY(var(--description-offset, 16px));
+}
+
+.outcome {
+  margin-top: 0.8rem;
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  line-height: 1.45;
+  opacity: var(--outcome-opacity, 0);
+  transform: translateY(var(--outcome-offset, 16px));
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  min-height: 7rem;
+  padding: 1.25rem clamp(1.25rem, 6vw, 7rem);
+  background: var(--pink);
+  color: var(--maroon);
+  font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+  font-weight: 600;
+}
+
+.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.more:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
+.previews {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.previews img {
+  width: clamp(3rem, 8vw, 7rem);
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--cream-button-bg);
+  border-radius: 0.35rem;
+  object-fit: cover;
+}
+
+.stage:has(.card:focus-visible) .camera {
+  transform: none !important;
+}
+
+.stage:has(.card:focus-visible) .heading,
+.stage:has(.card:focus-visible) .card {
+  opacity: 1 !important;
+}
+
+.stage:has(.card:focus-visible) .overlays {
+  opacity: 0;
+}
+
+@media (max-width: 767px) {
+  .section {
+    --project-distance: 100svh;
+  }
+
+  .stage {
+    --frame-x: 16px;
+    --frame-y: 16px;
+  }
+
+  .camera {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, min(20svh, 11rem));
+  }
+
+  .details {
+    inset: auto 1.25rem 10%;
+    max-width: 28rem;
+  }
+
+  .gradient {
+    background: linear-gradient(0deg, var(--shade), transparent 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .stage {
+    height: auto;
+  }
+
+  .stage {
+    position: static;
+    overflow: visible;
+  }
+
+  .viewport {
+    position: static;
+    clip-path: none;
+    perspective: none;
+  }
+
+  .heading {
+    position: static;
+    padding-top: 2rem;
+    opacity: 1;
+  }
+
+  .camera {
+    position: static;
+    grid-template-columns: minmax(0, 38rem);
+    grid-auto-rows: auto;
+    justify-content: center;
+    padding: 1.5rem 1rem 2rem;
+    transform: none !important;
+  }
+
+  .card {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .image {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .caption {
+    display: block;
+    padding: 0.75rem;
+    color: var(--ink);
+  }
+
+  .overlays {
+    display: none;
+  }
+}

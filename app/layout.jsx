@@ -2,13 +2,17 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/content";
-import { Milonga } from "next/font/google";
+import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import ClickFeedback from "@/components/ClickFeedback";
 
-const display = Milonga({
+const display = Playfair_Display({
   subsets: ["latin"],
-  weight: "400", // Milonga only has one weight
   variable: "--font-display",
+});
+
+const body = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-body",
 });
 
 export const metadata = {
@@ -18,15 +22,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={display.variable}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="relative overflow-x-clip">
         <ClickFeedback />
         <Header />

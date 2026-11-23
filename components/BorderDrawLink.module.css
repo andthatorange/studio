@@ -1,0 +1,78 @@
+@property --button-border-sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:where(.effect) { position: relative; }
+
+.effect,
+.primary {
+  font-family: var(--font-body);
+}
+
+.link {
+  display: inline-grid;
+  min-height: 44px;
+  place-items: center;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--pink);
+  border-radius: 9px;
+  background: transparent;
+  font-size: .875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.link:disabled { opacity: .6; cursor: default; }
+
+@media (min-width: 768px) {
+  .link {
+    min-height: 54px;
+    padding: .75rem 1.75rem;
+    font-size: 1rem;
+  }
+}
+
+.link.primary {
+  border-color: var(--pink);
+  border-radius: 999px;
+  background-color: var(--primary-button-bg, var(--alternate-section-bg));
+  background-image: linear-gradient(var(--pink), var(--pink));
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  color: var(--primary-button-color, #111111);
+  transition: background-size .35s ease, color .35s ease;
+}
+
+.link.primary:is(:hover, :focus-visible, :active):not(:disabled) {
+  background-size: 100% 100%;
+  color: var(--maroon);
+}
+
+.link.primary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.effect::after {
+  --button-border-sweep: 0deg;
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--pink);
+  border-radius: inherit;
+  mask-image: conic-gradient(#000 0deg var(--button-border-sweep), transparent var(--button-border-sweep) 360deg);
+  transition: --button-border-sweep .55s linear;
+  content: "";
+  pointer-events: none;
+}
+
+.effect:is(:hover, :active, :focus-visible):not(:disabled)::after {
+  --button-border-sweep: 360deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .effect::after,
+  .link.primary { transition: none; }
+}

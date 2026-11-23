@@ -1,13 +1,38 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import SectionLink from "@/components/SectionLink";
 ﻿import { beforeAfter } from "@/lib/content";
 
 export default function BeforeAfter() {
   const { heading, beforeLabel, afterLabel, rows } = beforeAfter;
+  const headingRef = useRef(null);
+  const [headingVisible, setHeadingVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setHeadingVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.5 });
+    observer.observe(headingRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="before-after" className="section border-t border-line comparison" aria-labelledby="comparison-heading">
       <div className="wrap max-w-4xl">
         <p className="comparison-eyebrow">A little clarity goes a long way</p>
-        <h2 id="comparison-heading" className="comparison-heading">{heading}</h2>
+        <h2 id="comparison-heading" className="comparison-heading" ref={headingRef} data-karaoke-visible={headingVisible}>
+          {heading.split(/(\bfrom\b|\bscattered\b|\bto\b|\bmore you\b)/i).map((segment, index) =>
+            index % 2 === 1 ? (
+              <span className="hero-karaoke" key={index} style={{ "--karaoke-index": (index - 1) / 2 }}>
+                {segment}
+              </span>
+            ) : segment
+          )}
+        </h2>
         <div className="comparison-panels">
           <div className="comparison-before" aria-labelledby="before-label">
             <h3 id="before-label" className="comparison-label">{beforeLabel}<span>Sound familiar?</span></h3>

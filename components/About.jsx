@@ -1,9 +1,9 @@
 import SectionLink from "@/components/SectionLink";
-﻿import Link from "next/link";
 import { about } from "@/lib/content";
 import DoodlePencil from "@/components/DoodlePencil";
+import BorderDrawButton from "@/components/BorderDrawButton";
 
-export default function About() {
+export default function About({ showPencil = true }) {
   const paragraphs = about.body.filter(
     (text) => text.trim() && !/^\[.*\]$/.test(text.trim()),
   );
@@ -66,12 +66,10 @@ export default function About() {
             </div>
           )}
           <div className="about-actions">
-            <Link href="/enquire" className="about-primary-link">
-              Tell me about your project <span aria-hidden="true">↗</span>
-            </Link>
-            <Link href="/work" className="about-secondary-link">
+            <BorderDrawButton href="/enquire">Let’s talk</BorderDrawButton>
+            <BorderDrawButton href="/work">
               Explore the work
-            </Link>
+            </BorderDrawButton>
           </div>
           <div className="about-signature-row">
             <p className="about-signature">
@@ -79,14 +77,11 @@ export default function About() {
               <br />
               <span>Khaula</span>
             </p>
-            <div className="about-pencil-discovery">
-              <span className="about-pencil-hint">
-                Ideas start with a little scribble.
-              </span>
+            {showPencil && (
               <div className="about-pencil-slot">
                 <DoodlePencil />
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

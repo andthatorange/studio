@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import BorderDrawButton from "@/components/BorderDrawButton";
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -32,12 +33,63 @@ function PencilIcon() {
   );
 }
 
-export default function DoodlePencil() {
+export default function DoodlePencil({ followSections = false }) {
   const [active, setActive] = useState(false);
   const canvasRef = useRef(null);
   const triggerRef = useRef(null);
   const strokes = useRef([]);
   const drawing = useRef(null);
+
+  useEffect(() => {
+    if (!followSections) return;
+    const trigger = triggerRef.current;
+    const home = trigger.closest(".home-sections");
+    const sections = [...home.querySelectorAll(":scope > section")];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const start = window.innerHeight * 0.76;
+      const travel = window.innerHeight * 0.4;
+      let index = 0;
+      let progress = 0;
+      for (let i = 1; i < sections.length; i += 1) {
+        const top = sections[i].getBoundingClientRect().top;
+        if (top >= start) break;
+        if (top > start - travel) {
+          progress = (start - top) / travel;
+          break;
+        }
+        index = i;
+      }
+      const right = index % 2 === 0;
+      const eased = reduced.matches ? Math.round(progress) : progress * progress * (3 - 2 * progress);
+      const arc = reduced.matches ? 0 : Math.sin(Math.PI * progress);
+      trigger.style.setProperty("--pencil-position", right ? 1 - eased : eased);
+      trigger.style.setProperty("--pencil-lift", `${-arc * 42}px`);
+      trigger.style.setProperty("--pencil-turn", `${(right ? -1 : 1) * (1 - 2 * eased) * 16}deg`);
+      trigger.style.setProperty("--pencil-scale", 1 + arc * 0.16);
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    reduced.addEventListener("change", schedule);
+    const observer = new ResizeObserver(schedule);
+    sections.forEach((section) => observer.observe(section));
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      reduced.removeEventListener("change", schedule);
+    };
+  }, [followSections]);
 
   function paint() {
     const canvas = canvasRef.current;
@@ -127,17 +179,17 @@ export default function DoodlePencil() {
 
   return (
     <>
-      <button
+      <BorderDrawButton effectOnly
         ref={triggerRef}
         type="button"
-        className="doodle-pencil"
+        className={followSections ? "doodle-pencil doodle-pencil-follow" : "doodle-pencil"}
         onClick={() => setActive(true)}
         aria-label="Pick up the pencil and doodle on this website"
         aria-pressed={active}
         title="A pencil… pick it up?"
       >
         <PencilIcon />
-      </button>
+      </BorderDrawButton>
       {active &&
         createPortal(
           <>
@@ -157,15 +209,8 @@ export default function DoodlePencil() {
               role="region"
               aria-label="Pencil mode"
             >
-              <p role="status">
-                When was the last time you doodled?
-                <br />
-                <span>
-                  Now you can.<br></br>Feel free to draw or even make notes ha!
-                </span>
-              </p>
               <div className="doodle-controls">
-                <button
+                <BorderDrawButton effectOnly
                   type="button"
                   onClick={() => {
                     strokes.current = [];
@@ -174,8 +219,8 @@ export default function DoodlePencil() {
                   }}
                 >
                   Clear
-                </button>
-                <button
+                </BorderDrawButton>
+                <BorderDrawButton effectOnly
                   type="button"
                   onClick={() => {
                     setActive(false);
@@ -183,9 +228,8 @@ export default function DoodlePencil() {
                   }}
                 >
                   Done <span aria-hidden="true">✕</span>
-                </button>
+                </BorderDrawButton>
               </div>
-              <small>Hold and drag to draw · Esc to exit</small>
             </div>
           </>,
           document.body,

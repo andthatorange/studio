@@ -1,44 +1,67 @@
-﻿import SectionLink from "@/components/SectionLink";
-import { packages, packagesIntro } from "@/lib/content";
+﻿import Link from "next/link";
+import { packages, packagesIntro, servicesOverview } from "@/lib/content";
+import { formatPackagePrice, getPackageCurrency } from "@/lib/packagePricing";
+import styles from "./ServicesOverview.module.css";
 
 export default function Packages() {
+  const currency = getPackageCurrency();
+
   return (
-    <section id="packages" className="section bg-surface">
+    <section id="packages" className={`section ${styles.section}`} aria-labelledby="package-details-heading">
       <div className="wrap">
-        <h2 className="text-3xl md:text-4xl">Packages</h2>
-        <p className="mt-3 max-w-xl text-muted">{packagesIntro}</p>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {packages.map((p) => (
-            <article id={p.id} key={p.id} className={`package-card flex flex-col border bg-bg p-6 ${p.featured ? "border-ink" : "border-line"}`}>
-              <h3 className="text-2xl">{p.name}</h3>
-              <p className="mt-1 text-lg">{p.price}</p>
-              <p className="mt-3 text-muted">{p.tagline}</p>
-              <dl className="mt-5 space-y-2 text-sm">
-                <div><dt className="inline font-medium">Best for: </dt><dd className="inline">{p.forWho}</dd></div>
-                <div><dt className="inline font-medium">Timeline: </dt><dd className="inline">{p.timeline}</dd></div>
-                <div><dt className="inline font-medium">Size: </dt><dd className="inline">{p.pages}</dd></div>
-              </dl>
-              <h4 className="mt-5 font-medium">Included</h4>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{p.includes.map((i) => <li key={i}>{i}</li>)}</ul>
-              {p.notIncluded?.length > 0 && (<>
-                <h4 className="mt-5 font-medium">Not included</h4>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{p.notIncluded.map((i) => <li key={i}>{i}</li>)}</ul>
-              </>)}
-              {p.addOns?.length > 0 && (<>
-                <h4 className="mt-5 font-medium">Add-ons</h4>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{p.addOns.map((i) => <li key={i}>{i}</li>)}</ul>
-              </>)}
-              <div className="package-card-action">
-                <a href={`/enquire?package=${encodeURIComponent(p.id)}`} className="btn package-enquire">Tell me about your project</a>
+        <div className={styles.header}>
+          <p className="extras-eyebrow">A home for what you do</p>
+          <h1 id="package-details-heading">Packages</h1>
+          <p className={styles.intro}>{packagesIntro}</p>
+        </div>
+        <div className={styles.grid}>
+          {servicesOverview.items.map((item) => {
+            const p = packages.find((pkg) => pkg.id === item.packageId);
+            const price = p.prices[currency];
+
+            return (
+              <div key={p.id} className={styles.reveal} data-featured={Boolean(item.featured)}>
+                <article id={p.id} className={`${styles.card} ${styles.detailsCard}`}>
+                  {item.featured && <span className={`${styles.tag} mb-3 self-start`}>Most chosen</span>}
+                  <p className={styles.label}>{item.label}</p>
+                  <h2>{item.title}</h2>
+                  <p className={styles.price}>{price != null ? `Starting at ${formatPackagePrice(price, currency)}` : "Request a quote"}</p>
+                  <p>{item.description}</p>
+                  <dl className="mt-5 space-y-2">
+                    <div><dt className="inline font-semibold">Best for: </dt><dd className="inline">{item.fit}</dd></div>
+                    <div><dt className="inline font-semibold">Timeline: </dt><dd className="inline">{p.timeline}</dd></div>
+                    <div><dt className="inline font-semibold">Size: </dt><dd className="inline">{p.pages}</dd></div>
+                  </dl>
+                  <h3 className="mt-5">Included</h3>
+                  <ul className="mt-2 list-disc space-y-1 pl-5">{p.includes.map((i) => <li key={i}>{i}</li>)}</ul>
+                  {p.notIncluded?.length > 0 && (<>
+                    <h3 className="mt-5">Not included</h3>
+                    <ul className="mt-2 list-disc space-y-1 pl-5">{p.notIncluded.map((i) => <li key={i}>{i}</li>)}</ul>
+                  </>)}
+                  {p.addOns?.length > 0 && (<>
+                    <h3 className="mt-5">Add-ons</h3>
+                    <ul className="mt-2 list-disc space-y-1 pl-5">
+                      {p.addOns.map(({ text, prices, unit }) => (
+                        <li key={text}>
+                          {text}
+                          {prices && (prices[currency] != null
+                            ? `: ${formatPackagePrice(prices[currency], currency)}${unit ? ` ${unit}` : ""}`
+                            : " (quoted separately)")}
+                        </li>
+                      ))}
+                    </ul>
+                  </>)}
+                  <div className={styles.detailsAction}>
+                    <Link className={styles.primaryLink} href={`/enquire?package=${encodeURIComponent(p.id)}`}>
+                      Enquire about {item.title}
+                    </Link>
+                  </div>
+                </article>
               </div>
-            </article>
-          ))}
+            );
+          })}
         </div>
       </div>
-    <SectionLink href="/packages" label="Explore the packages" />
     </section>
   );
 }
-
-
-

@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import { site, nav } from "@/lib/content";
+import BorderDrawButton from "@/components/BorderDrawButton";
 
 export default function Footer() {
   return (
@@ -19,9 +20,7 @@ export default function Footer() {
               Thoughtful websites for the people, passions, and small businesses
               behind them.
             </p>
-            <Link href="/enquire" className="footer-contact">
-              Tell me about your project <span aria-hidden="true">↗</span>
-            </Link>
+            <BorderDrawButton href="/enquire" className="mt-4">Get in touch</BorderDrawButton>
             <a className="footer-email" href={`mailto:${site.email}`}>
               {site.email}
             </a>

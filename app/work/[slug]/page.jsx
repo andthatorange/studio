@@ -1,5 +1,6 @@
 ﻿import BookingPrompt from "@/components/BookingPrompt";
 import InstagramPosts from "@/components/InstagramPosts";
+import BorderDrawButton from "@/components/BorderDrawButton";
 import Reviews from "@/components/Reviews";
 import ProjectGallery from "@/components/ProjectGallery";
 ﻿import Link from "next/link";
@@ -71,9 +72,9 @@ export default function CaseStudy({ params }) {
           </blockquote>
         )}
         {p.liveUrl && (
-          <a href={p.liveUrl} className="btn mt-10">
+          <BorderDrawButton href={p.liveUrl} className="mt-10">
             Visit the live site
-          </a>
+          </BorderDrawButton>
         )}
 
         <BookingPrompt />

@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import BorderDrawButton from "@/components/BorderDrawButton";
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -92,7 +93,7 @@ export default function ReviewBook({ items }) {
         <p className="review-book-cover-title">Good things<br />are made<br /><em>together.</em></p>
         <p className="review-book-cover-note">A few kind words from<br />the people behind the projects.</p>
         <nav className="review-book-index" aria-label="Choose a client review">
-          {items.map((item, i) => <button key={item.id || i} type="button" aria-current={i === safePage ? "page" : undefined} disabled={Boolean(turn)} onClick={() => turnTo(i)}><span>{String(i + 1).padStart(2, "0")}</span>{item.name}</button>)}
+          {items.map((item, i) => <BorderDrawButton effectOnly key={item.id || i} type="button" aria-current={i === safePage ? "page" : undefined} disabled={Boolean(turn)} onClick={() => turnTo(i)}><span>{String(i + 1).padStart(2, "0")}</span>{item.name}</BorderDrawButton>)}
         </nav>
       </div>
       <div ref={stage} className="review-book-stage" tabIndex={0} role="group" aria-label="Review page. Click to turn, scroll over the page, or use left and right arrow keys." onKeyDown={(event) => {
@@ -114,9 +115,9 @@ export default function ReviewBook({ items }) {
       </div>
     </div>
     <div className="review-book-controls">
-      <button type="button" disabled={safePage === 0 || Boolean(turn)} onClick={() => turnTo(current.current - 1)} aria-label="Previous client review">← <span>Previous</span></button>
+      <BorderDrawButton effectOnly type="button" disabled={safePage === 0 || Boolean(turn)} onClick={() => turnTo(current.current - 1)} aria-label="Previous client review">← <span>Previous</span></BorderDrawButton>
       <p aria-live="polite" aria-atomic="true">{items[safePage].name} · {safePage + 1} of {items.length}</p>
-      <button type="button" disabled={last || Boolean(turn)} onClick={() => turnTo(current.current + 1)} aria-label="Next client review"><span>Next</span> →</button>
+      <BorderDrawButton effectOnly type="button" disabled={last || Boolean(turn)} onClick={() => turnTo(current.current + 1)} aria-label="Next client review"><span>Next</span> →</BorderDrawButton>
     </div>
     {items.length > 1 && <p className="review-book-help">Click a page or scroll over the book to turn it. On your phone, swipe.</p>}
   </div>;

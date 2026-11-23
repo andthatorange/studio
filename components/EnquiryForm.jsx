@@ -1,7 +1,8 @@
 ﻿"use client";
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
-import { packages, formOptions, enquire } from "@/lib/content";
+import BorderDrawButton from "@/components/BorderDrawButton";
+import { packages, formOptions, enquire, servicesOverview } from "@/lib/content";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -26,7 +27,7 @@ function Select({ name, options, value, onChange }) {
   );
 }
 
-export default function EnquiryForm() {
+export default function EnquiryForm({ budgetOptions }) {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
@@ -35,7 +36,7 @@ export default function EnquiryForm() {
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("package");
-    if (p) setPkg(p);
+    if (servicesOverview.items.some((item) => item.packageId === p)) setPkg(p);
   }, []);
 
   async function onSubmit(e) {
@@ -82,10 +83,10 @@ export default function EnquiryForm() {
         <Field name="need" error={errors.need} label="What do you need?"><Select name="need" options={formOptions.need} /></Field>
         <Field name="package" error={errors.package} label="Package you're interested in">
           <Select name="package" value={pkg} onChange={(e) => setPkg(e.target.value)}
-            options={[...packages.map((p) => ({ value: p.id, label: p.name })), { value: "unsure", label: "Not sure yet" }]} />
+            options={[...servicesOverview.items.map(({ packageId, title }) => ({ value: packageId, label: title })), { value: "unsure", label: "Not sure yet" }]} />
         </Field>
         <Field name="timeline" error={errors.timeline} label="When do you want to launch?"><Select name="timeline" options={formOptions.timeline} /></Field>
-        <Field name="budget" error={errors.budget} label="Budget range"><Select name="budget" options={formOptions.budget} /></Field>
+        <Field name="budget" error={errors.budget} label="Budget range"><Select name="budget" options={budgetOptions} /></Field>
         <div className="md:col-span-2">
           <Field name="vibe" error={errors.vibe} label="How should your brand feel? Link a Pinterest board if you have one.">
             <textarea id="vibe" name="vibe" rows={3} className="field" />
@@ -103,9 +104,9 @@ export default function EnquiryForm() {
         {SITE_KEY && <div className="cf-turnstile md:col-span-2" data-sitekey={SITE_KEY} />}
 
         <div className="md:col-span-2">
-          <button type="submit" className="btn" disabled={status === "sending"}>
+          <BorderDrawButton type="submit" variant="primary" disabled={status === "sending"}>
             {status === "sending" ? "Sending..." : "Send enquiry"}
-          </button>
+          </BorderDrawButton>
           {message && <p role="alert" className="mt-3 text-red-700">{message}</p>}
         </div>
       </form>

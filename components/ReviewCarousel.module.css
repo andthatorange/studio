@@ -1,0 +1,213 @@
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  color: var(--maroon);
+}
+
+.header h2 {
+  font-size: clamp(2.3rem, 6vw, 4.75rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 42ch;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.controls {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.controls button {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--maroon);
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--maroon);
+  font-size: 1.25rem;
+}
+
+.controls button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.controls button:not([aria-disabled="true"]):hover {
+  background: var(--maroon);
+  color: var(--cream-button-bg);
+}
+
+.controls button:focus-visible,
+.preview:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
+}
+
+.stack {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  max-width: 48rem;
+  margin: clamp(2rem, 6vw, 4rem) auto 1.5rem;
+  touch-action: pan-y pinch-zoom;
+}
+
+.stack[data-stacked="true"]::before,
+.stack[data-deep="true"]::after {
+  position: absolute;
+  inset: 0 0.55rem;
+  z-index: -1;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--pink);
+  transform: translateY(0.65rem) rotate(1.2deg);
+  pointer-events: none;
+  content: "";
+}
+
+.stack[data-deep="true"]::after {
+  inset-inline: 1.1rem;
+  z-index: -2;
+  background: var(--bg);
+  transform: translateY(1.15rem) rotate(-1.2deg);
+}
+
+.card {
+  --review-accent: var(--maroon);
+  grid-area: 1 / 1;
+  display: flex;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--pink);
+  color: var(--maroon);
+  visibility: hidden;
+}
+
+.card:nth-child(odd) {
+  --review-accent: var(--cream-button-bg);
+  border-color: var(--maroon);
+  background: var(--maroon);
+  color: var(--cream-button-bg);
+}
+
+.card:is([data-state="front"], [data-state="incoming"]) {
+  visibility: visible;
+  box-shadow: 0 0.45rem 1.4rem color-mix(in srgb, var(--maroon) 12%, transparent);
+  z-index: 1;
+}
+
+.stack[data-direction="back"] {
+  --review-entry: -2rem;
+  --review-exit: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card[data-state="incoming"] {
+    animation: review-in 360ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+
+  .card[data-state="outgoing"] {
+    z-index: 2;
+    pointer-events: none;
+    animation: review-out 320ms ease-in-out both;
+  }
+
+  @keyframes review-in {
+    from { opacity: 0; transform: translateY(var(--review-entry, 2rem)) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes review-out {
+    from { visibility: visible; opacity: 1; transform: none; }
+    to { visibility: hidden; opacity: 0; transform: translateY(var(--review-exit, -1.5rem)); }
+  }
+}
+
+.card figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.quoteMark {
+  align-self: flex-start;
+  margin-bottom: 0.4rem;
+  color: var(--review-accent);
+  font-size: 3rem;
+  line-height: 0.8;
+}
+
+.card blockquote {
+  margin-bottom: 1.4rem;
+  font-size: clamp(1.0625rem, 1.55vw, 1.22rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.card figcaption {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.name {
+  color: var(--review-accent);
+  font-weight: 700;
+}
+
+.role {
+  font-size: 0.9rem;
+}
+
+.preview {
+  display: block;
+  flex: 0 0 clamp(4.4rem, 8vw, 6.25rem);
+}
+
+.preview:focus-visible {
+  outline-color: var(--review-accent);
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 25 / 16;
+  border-radius: 0.55rem;
+  object-fit: cover;
+}
+
+@media (max-width: 480px) {
+  .header {
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: 1.125rem;
+  }
+
+  .card figcaption {
+    flex-wrap: wrap;
+  }
+
+  .preview {
+    min-height: 44px;
+  }
+}
+
