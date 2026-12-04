@@ -1,5 +1,5 @@
 ﻿.section {
-  --project-distance: 145svh;
+  --project-distance: 235svh;
   border-top: 1px solid var(--line);
 }
 
@@ -173,7 +173,7 @@
 
 @media (max-width: 767px) {
   .section {
-    --project-distance: 100svh;
+    --project-distance: 190svh;
   }
 
   .stage {

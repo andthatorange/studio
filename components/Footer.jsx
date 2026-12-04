@@ -20,10 +20,12 @@ export default function Footer() {
               Thoughtful websites for the people, passions, and small businesses
               behind them.
             </p>
-            <BorderDrawButton href="/enquire" className="mt-4">Get in touch</BorderDrawButton>
-            <a className="footer-email" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
+            <div className="footer-contact-actions">
+              <BorderDrawButton href="/enquire">Get in touch</BorderDrawButton>
+              <a className="footer-email" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            </div>
           </div>
           <nav className="footer-links" aria-label="Footer navigation">
             <h3>Explore</h3>

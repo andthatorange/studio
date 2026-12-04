@@ -18,6 +18,7 @@ export default function WorkScroll({ projects }) {
   const overlayRef = useRef(null);
   const count = projects.length;
   const featuredCount = Math.min(count, 3);
+  const duration = featuredCount - 1 + 0.98;
 
   useEffect(() => {
     if (!count) return;
@@ -30,9 +31,10 @@ export default function WorkScroll({ projects }) {
     const mobile = window.matchMedia("(max-width: 767px)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const perspective = 1200;
-    const duration = featuredCount - 1 + 0.82;
     let frame = 0;
     let geometry;
+    let progress;
+    let previousTime;
 
     function measure() {
       geometry = {
@@ -51,18 +53,31 @@ export default function WorkScroll({ projects }) {
       schedule();
     }
 
-    function render() {
+    function render(time) {
       frame = 0;
-      if (reduced.matches || geometry.distance <= 0) return;
+      if (reduced.matches || geometry.distance <= 0) {
+        progress = undefined;
+        previousTime = undefined;
+        return;
+      }
 
       const { width, height, frameWidth, frameHeight, distance } = geometry;
-      const progress = clamp(-section.getBoundingClientRect().top / distance) * duration;
+      const scrollProgress = clamp(-section.getBoundingClientRect().top / distance) * duration;
+      if (progress === undefined || Math.abs(scrollProgress - progress) < 0.001) {
+        progress = scrollProgress;
+      } else {
+        const elapsed = previousTime === undefined ? 16 : time - previousTime;
+        progress += (scrollProgress - progress) * (1 - Math.exp(-elapsed / 145));
+      }
+      previousTime = progress === scrollProgress ? undefined : time;
+      if (previousTime !== undefined) schedule();
+
       const index = Math.min(featuredCount - 1, Math.floor(progress));
       const phase = progress - index;
-      const push = ease(range(phase, 0.12, 0.44));
-      const pull = ease(range(phase, 0.73, 1));
+      const push = ease(range(phase, 0.05, 0.44));
+      const pull = ease(range(phase, 0.75, 1));
       const zoom = index === featuredCount - 1 ? push : push * (1 - pull);
-      const reveal = index === featuredCount - 1 ? 1 : 1 - ease(range(phase, 0.67, 0.77));
+      const reveal = index === featuredCount - 1 ? 1 : 1 - ease(range(phase, 0.75, 0.92));
       const target = geometry.cards[index];
 
       const cover = Math.max(frameWidth / target.width, frameHeight / target.height) * 1.005;
@@ -114,14 +129,14 @@ export default function WorkScroll({ projects }) {
       mobile.removeEventListener("change", measure);
       reduced.removeEventListener("change", measure);
     };
-  }, [count, featuredCount]);
+  }, [count, duration, featuredCount]);
 
   if (!count) return null;
 
   return (
     <section id="work" className={styles.section}>
       <div className={styles.track} ref={sectionRef}
-        style={{ "--project-steps": featuredCount - 1 + 0.82 }}>
+        style={{ "--project-steps": duration }}>
         <div className={styles.stage} ref={stageRef}>
           <h2 className={styles.heading}>Projects</h2>
           <div className={styles.viewport}>

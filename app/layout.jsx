@@ -23,7 +23,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body className="relative overflow-x-clip">
+      <body id="page-top" className="relative overflow-x-clip">
         <ClickFeedback />
         <Header />
         <main>{children}</main>

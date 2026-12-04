@@ -27,7 +27,16 @@ export default function ReviewCarousel({ items, heading, description, headingId 
 
     function onWheel(event) {
       if (event.ctrlKey || event.shiftKey || !event.cancelable) return;
-      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      const { top, bottom } = stack.getBoundingClientRect();
+      const viewportMiddle = window.innerHeight / 2;
+      if (top > viewportMiddle || bottom < viewportMiddle) {
+        distance = 0;
+        return;
+      }
+
+      const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      if (horizontal && !stack.contains(event.target)) return;
+      const delta = horizontal ? event.deltaX : event.deltaY;
       const target = active + Math.sign(delta);
       if (!delta || target < 0 || target > last) return;
 
@@ -35,17 +44,17 @@ export default function ReviewCarousel({ items, heading, description, headingId 
       const now = performance.now();
       if (now - lastEvent > 180 || Math.sign(distance) !== Math.sign(delta)) distance = 0;
       lastEvent = now;
-      if (now - lastTurn.current < 380) return;
+      if (now - lastTurn.current < 900) return;
       distance += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stack.clientHeight : 1);
-      if (Math.abs(distance) >= 55) {
+      if (Math.abs(distance) >= 160) {
         distance = 0;
         lastTurn.current = now;
         move(Math.sign(delta));
       }
     }
 
-    stack.addEventListener("wheel", onWheel, { passive: false });
-    return () => stack.removeEventListener("wheel", onWheel);
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => window.removeEventListener("wheel", onWheel);
   }, [active, last, move]);
 
   return (
