@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { packages, servicesOverview } from "@/lib/content";
 import styles from "./ServicesOverview.module.css";
 
-export default function ServicesOverview({ packagePrices }) {
+export default function ServicesOverview() {
   const gridRef = useRef(null);
 
   useEffect(() => {
@@ -43,7 +43,6 @@ export default function ServicesOverview({ packagePrices }) {
                   </div>
                   <p className={styles.label}>{item.label}</p>
                   <h3>{item.title}</h3>
-                  <p className={styles.price}>Starting at {packagePrices[item.packageId]}</p>
                   <p className={styles.description}>{item.description}</p>
                   <p className={styles.fit}><strong>Best for:</strong> {item.fit}</p>
                   <ul className={styles.highlights}>

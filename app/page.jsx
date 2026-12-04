@@ -9,22 +9,16 @@ import FAQ from "@/components/FAQ";
 import InstagramPosts from "@/components/InstagramPosts";
 import Enquire from "@/components/Enquire";
 import DoodlePencil from "@/components/DoodlePencil";
-import { packages, projects } from "@/lib/content";
-import { formatPackagePrice, getPackageCurrency } from "@/lib/packagePricing";
+import { projects } from "@/lib/content";
 
 export default function Home() {
-  const currency = getPackageCurrency();
-  const packagePrices = Object.fromEntries(
-    packages.filter((item) => item.prices[currency] != null)
-      .map((item) => [item.id, formatPackagePrice(item.prices[currency], currency)]),
-  );
   return (
     <div className="home-sections">
       <DoodlePencil followSections />
       <Hero />
       <WorkScroll projects={projects} />
       <BeforeAfter />
-      <ServicesOverview packagePrices={packagePrices} />
+      <ServicesOverview />
       <About showPencil={false} />
       <Reviews />
       <Process />
